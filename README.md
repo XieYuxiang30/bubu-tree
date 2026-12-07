@@ -1,50 +1,55 @@
-# MochiTree
+# BubuTree — 3D 一二布布熊装置艺术页
 
-一棵挂着 64 只麻薯青蛙的 3D 装置艺术页。单文件 HTML，打开就是极光穹顶、镜面湖与星光夜庭。
+> 一棵挂着 64 只「一二和布布」小熊的 3D 装置艺术页。打开就是极光穹顶、镜面湖与星光夜庭；点一下「开始蹦迪」，小熊会跟着音乐一起跳舞。
 
-[![GitHub stars](https://img.shields.io/github/stars/xjsbx8/mochi-tree?style=flat-square&labelColor=0b0b0d&color=e6cfa3)](https://github.com/xjsbx8/mochi-tree/stargazers)
-[![License](https://img.shields.io/badge/license-MIT-e6cfa3?style=flat-square&labelColor=0b0b0d)](LICENSE)
+[在线演示](https://xieyuxiang30.github.io/bubu-tree/) · [GitHub 仓库](https://github.com/XieYuxiang30/bubu-tree)
 
-![MochiTree](docs/cover.jpg)
+## 在线打开
 
-## 亮点
+直接访问 **https://xieyuxiang30.github.io/bubu-tree/**，无需安装、无需登录、无需密码，点开即玩。
 
-- **64 只麻薯青蛙**：9 帧 360° 转台贴图 + 流变着色器，每只都有独立的呼吸、挤压与回弹。
-- **空间装置**：three.js 实时渲染极光穹顶、黑曜镜面湖、祖母绿星光树与满树玻璃彩球，12 座炉边座椅环绕。
-- **可玩**：挤料出麻薯、多米诺人浪、派对模式；射线拾取可直接戳肚子、拎起、拖拽。
-- **配色坞与铭牌**：左侧色板实时换装，左下角镌刻当前釉色与摆动幅度，一键自动演奏。
-- **近乎无字**：全站靠光影、图标与 Web Audio 合成的拟音和钢片琴说话。
-- **可选手势**：接 MediaPipe Hands 用摄像头挥手控制（需 HTTPS 或 localhost）。
+## 本项目做了什么
 
-## 从抖音来的朋友
+基于 [xjsbx8/mochi-tree](https://github.com/xjsbx8/mochi-tree) 二次创作：
 
-- 直接用电脑浏览器打开 **https://xjsbx8.github.io/mochi-tree/**（或本地打开 `index.html`）就能玩，不用注册、不装任何东西。
-- 拖动画面转视角，滚轮缩放，点麻薯肚子会陷下去，按住可以拎起来。
-- 手机端 3D 负载较重，建议用电脑看全效果。
-- 喜欢的话，点一下页面右上角那颗星，或仓库右上角的 **Star**——这棵树能不能长到更多人的时间线里，就靠这一下。
+- 把原来的 64 只麻薯青蛙替换为 **64 只 3D 一二布布熊**，随机分布在树上：
+  - **一二**：白色圆脸、黑色圆耳、粉色腮红、黑色点眼睛、`w` 形小嘴和黑领结。
+  - **布布**：棕色圆脸、浅棕耳内、橙色腮红、黑色点眼睛和 `w` 形小嘴。
+- 用 Three.js 基础几何体程序化建模（球体头/身体/耳朵/手脚、点眼睛、腮红、嘴、领结、尾巴），加描边、灯光与材质，渲染成 9 角度转台贴图。
+- 保留原项目的 360° 朝向、眨眼、眼神跟随、Q 弹挤压、釉色换装以及打篮球 / 列队 / 律动 / 自由四种模式。
+- 按参考图重做正面、背面、侧面；头和身体均为圆形，保留角色原貌并增加立体明暗。
+- 将 three.js、canvas-confetti、MediaPipe Hands 及其模型文件放入 `vendor/`，页面离线也能加载；手势控制仍需要 localhost 或 HTTPS 与摄像头授权。
 
-如果它让你多停了两秒，欢迎顺手 [点个 Star](https://github.com/xjsbx8/mochi-tree/stargazers)。
+## 玩法
 
-## 运行
+1. 打开页面，左下角出现控制窗口，点「开始蹦迪」。
+2. 用任意软件播放音乐，小熊会跟着节拍跳。
+3. 拖动画面转视角，滚轮缩放；点小熊肚子会陷下去，按住可以拎起来。
+4. 左侧色板实时换装；勾「自动切换」会轮流播放四种模式。
+5. 随时按 `Esc` 或点「恢复桌面」立即恢复原样。
+
+## 本地运行
 
 ```bash
-python3 -m http.server 8080   # 打开 http://localhost:8080
+python -m http.server 8080
+# 浏览器打开 http://localhost:8080
 ```
 
-首次加载需联网取 three.js 与 MediaPipe 两个 CDN 资源。
+Windows 上也可以双击桌面 `MochiTree` 快捷方式打开。
 
 ## 技术
 
-three.js r128 · Canvas 2D 转台图集 · 自定义 GLSL · Web Audio · MediaPipe Hands
+- three.js r128 · Canvas 2D 转台图集 · 自定义 GLSL · Web Audio · MediaPipe Hands
+- 角色模型按 [img2threejs](https://github.com/img2threejs/img2threejs) 的程序化建模思路，用代码构建并渲染 9 个角度
 
-## 致谢
+## 目录
 
-这个项目在抖音被许多博主自发录屏、讲解、转发，才从一个人的深夜练习变成这么多人看到的一棵树。谢谢每一位愿意花几十秒把它拍下来、配上一句「这也太好看了」的人——你们的自来水，比任何投放都管用。
+- `index.html` — 单文件页面与全部逻辑
+- `vendor/` — 本地化的第三方库与模型资源
+- `docs/cover.jpg` — 原项目封面图
 
-也谢谢每一个点进来、戳了麻薯肚子、又把链接丢给朋友的人。
+## 致谢与许可
 
-如果你在抖音、小红书或 B 站发过相关内容，欢迎开个 Issue 留下链接，我会把致谢名单补到这里。
-
-## License
-
-MIT
+原项目 © 2026 Jennifer Fang，MIT License，感谢 [xjsbx8/mochi-tree](https://github.com/xjsbx8/mochi-tree)。  
+「一二和布布」角色 IP 归北京微次元文化创意有限公司及原作者黄小 B 所有；本页面为非商业二创练习，不作商业用途。  
+本项目修改部分同样遵循 MIT License（见 [LICENSE](LICENSE)）。
