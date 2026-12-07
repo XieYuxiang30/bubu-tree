@@ -2,6 +2,8 @@
 
 > 一棵挂着 64 只「一二和布布」小熊的 3D 装置艺术页。打开就是极光穹顶、镜面湖与星光夜庭；点一下「开始蹦迪」，小熊会跟着音乐一起跳舞。
 
+![BubuTree 在线效果](docs/preview.png)
+
 [在线演示](https://xieyuxiang30.github.io/bubu-tree/) · [GitHub 仓库](https://github.com/XieYuxiang30/bubu-tree)
 
 ## 在线打开
@@ -47,6 +49,7 @@ Windows 上也可以双击桌面 `MochiTree` 快捷方式打开。
 - `index.html` — 单文件页面与全部逻辑
 - `vendor/` — 本地化的第三方库与模型资源
 - `docs/cover.jpg` — 原项目封面图
+- `docs/preview.png` — 当前版本在线截图
 
 ## 致谢与许可
 
